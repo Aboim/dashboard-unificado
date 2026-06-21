@@ -185,11 +185,16 @@ def main(page: ft.Page):
         label=ft.Text("Utilitarios", size=12),
         on_click=lambda e: filtrar("utility"),
     )
+    chip_jogo = ft.Chip(
+        label=ft.Text("Jogos", size=12),
+        on_click=lambda e: filtrar("jogo"),
+    )
     chips = {
         "todos": chip_todos,
         "web": chip_web,
         "desktop": chip_desktop,
         "utility": chip_utility,
+        "jogo": chip_jogo,
     }
 
     def filtrar(tipo):
@@ -212,6 +217,7 @@ def main(page: ft.Page):
     web_count = contar_por_tipo("web")
     desktop_count = contar_por_tipo("desktop")
     utility_count = contar_por_tipo("utility")
+    jogo_count = contar_por_tipo("jogo")
 
     stats_row = ft.Row(
         [
@@ -219,12 +225,13 @@ def main(page: ft.Page):
             criar_stat_card("\U0001f310", web_count, "Web", COLORS["orange"]),
             criar_stat_card("\U0001f5a5\ufe0f", desktop_count, "Desktop", COLORS["green"]),
             criar_stat_card("\U0001f527", utility_count, "Utilitarios", COLORS["gold"]),
+            criar_stat_card("\U0001f3ae", jogo_count, "Jogos", COLORS["purple"]),
         ],
         spacing=16,
     )
 
     filtros = ft.Row(
-        [chip_todos, chip_web, chip_desktop, chip_utility],
+        [chip_todos, chip_web, chip_desktop, chip_utility, chip_jogo],
         spacing=8,
     )
 
@@ -248,7 +255,7 @@ def main(page: ft.Page):
                 expand=True,
             ),
             ft.Text(
-                "v1.1",
+                "v1.2",
                 size=12,
                 color=COLORS["text_dim"],
             ),

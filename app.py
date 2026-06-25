@@ -137,14 +137,27 @@ def main(page: ft.Page):
             if os.name == "nt":
                 comando = proj.get("comando", "")
                 if comando:
-                    subprocess.Popen(comando, shell=True, cwd=base)
+                    if comando.startswith('start "" '):
+                        ficheiro_rel = comando[len('start "" '):].strip().strip('"')
+                        ficheiro = os.path.abspath(os.path.join(base, ficheiro_rel))
+                        os.startfile(ficheiro)
+                    else:
+                        subprocess.Popen(
+                            comando,
+                            shell=True,
+                            cwd=pasta,
+                            creationflags=subprocess.CREATE_NO_WINDOW,
+                        )
+                    page.snack_bar = ft.SnackBar(
+                        ft.Text(f"{proj['nome']} a abrir..."),
+                        bgcolor=COLORS["green"],
+                    )
                 else:
-                    cmd = f'start "Hub - {proj["nome"]}" cmd /k "cd /d {pasta} && echo === {proj["nome"]} === && echo."'
-                    subprocess.Popen(cmd, shell=True)
-            page.snack_bar = ft.SnackBar(
-                ft.Text(f"{proj['nome']} a abrir..."),
-                bgcolor=COLORS["green"],
-            )
+                    os.startfile(pasta)
+                    page.snack_bar = ft.SnackBar(
+                        ft.Text(f"{proj['nome']} nao tem comando de arranque. Pasta aberta."),
+                        bgcolor=COLORS["gold"],
+                    )
             page.snack_bar.open = True
             page.update()
         except Exception as e:
@@ -185,6 +198,10 @@ def main(page: ft.Page):
         label=ft.Text("Utilitarios", size=12),
         on_click=lambda e: filtrar("utility"),
     )
+    chip_mobile = ft.Chip(
+        label=ft.Text("Mobile", size=12),
+        on_click=lambda e: filtrar("mobile"),
+    )
     chip_jogo = ft.Chip(
         label=ft.Text("Jogos", size=12),
         on_click=lambda e: filtrar("jogo"),
@@ -194,6 +211,7 @@ def main(page: ft.Page):
         "web": chip_web,
         "desktop": chip_desktop,
         "utility": chip_utility,
+        "mobile": chip_mobile,
         "jogo": chip_jogo,
     }
 
@@ -217,6 +235,7 @@ def main(page: ft.Page):
     web_count = contar_por_tipo("web")
     desktop_count = contar_por_tipo("desktop")
     utility_count = contar_por_tipo("utility")
+    mobile_count = contar_por_tipo("mobile")
     jogo_count = contar_por_tipo("jogo")
 
     stats_row = ft.Row(
@@ -225,13 +244,14 @@ def main(page: ft.Page):
             criar_stat_card("\U0001f310", web_count, "Web", COLORS["orange"]),
             criar_stat_card("\U0001f5a5\ufe0f", desktop_count, "Desktop", COLORS["green"]),
             criar_stat_card("\U0001f527", utility_count, "Utilitarios", COLORS["gold"]),
+            criar_stat_card("\U0001f4f1", mobile_count, "Mobile", COLORS["cyan"]),
             criar_stat_card("\U0001f3ae", jogo_count, "Jogos", COLORS["purple"]),
         ],
         spacing=16,
     )
 
     filtros = ft.Row(
-        [chip_todos, chip_web, chip_desktop, chip_utility, chip_jogo],
+        [chip_todos, chip_web, chip_desktop, chip_utility, chip_mobile, chip_jogo],
         spacing=8,
     )
 
@@ -255,7 +275,7 @@ def main(page: ft.Page):
                 expand=True,
             ),
             ft.Text(
-                "v1.2",
+                "v1.3",
                 size=12,
                 color=COLORS["text_dim"],
             ),

@@ -275,7 +275,7 @@ def main(page: ft.Page):
                 expand=True,
             ),
             ft.Text(
-                "v1.3",
+                "v2.0",
                 size=12,
                 color=COLORS["text_dim"],
             ),

@@ -312,4 +312,15 @@ PROJECTOS = [
         "cor": "#FFD700",
         "icone": "🎱",
     },
+    {
+        "id": "optimizador-pc",
+        "nome": "Optimizador PC",
+        "descricao": "Manutencao e optimizacao do sistema. Limpeza de disco, analise de ficheiros grandes, gestao de startup e monitor de performance.",
+        "stack": "Python + Flet + psutil",
+        "tipo": "desktop",
+        "pasta": "OPTIMIZADOR PC",
+        "comando": "run.bat",
+        "cor": "#10B981",
+        "icone": "⚡",
+    },
 ]
